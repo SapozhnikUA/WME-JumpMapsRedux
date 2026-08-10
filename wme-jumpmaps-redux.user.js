@@ -2,7 +2,7 @@
 // @name         WME JumpMapsRedux
 // @description  Швидкі переходи з WME на інші картографічні ресурси (Bookmarks/Favorites) та навпаки — в окремому вікні. Підтримує OSM, Google, Yandex, 2GIS, Bing, Here, Apple Maps, Mapillary, Wikimapia, Visicom, satellites.pro та інші. Зберігає позицію плаваючої панелі. Не використовує та не копіює сторонні дані, не порушує інтелектуальної власності. Переписано під офіційний WME SDK v2, без залежності від WazeWrap.
 // @license      MIT
-// @version      6.1.7
+// @version      6.1.8
 // @author       skirda, alexletov, Claude (Anthropic), Kuzia
 // @include      https://*.waze.com/*editor*
 // @include      https://n.maps.yandex.ru/*
@@ -106,6 +106,7 @@ const DEFAULT_MAPS = {
     _map_VCUA: { save: 1, title: 'Open in maps.visicom.ua', name: '[VCUA]', template: 'https://maps.visicom.ua/c/{{lon}},{{lat}},{{zoom}}?lang=uk' },
     _map_SPRO: { save: 1, title: 'Open in satellites.pro', name: '[SPRO]', template: 'https://satellites.pro/#{{lat}},{{lon}},{{zoom}}' },
     _map_KADUA: { save: 0, title: 'Open in Kadastr UA', name: '[KADUA]', template: 'https://map.land.gov.ua/?cc={{lon}},{{lat}}&z={{zoom}}&l=kadastr' },
+    _map_KADUA2: { save: 1, title: 'Open in kadastrova-karta', name: '[KADUA]', template: 'https://kadastrova-karta.com.ua/?lat={{lat}}&lon={{lon}}&zoom={{zoom}}' }, // localStorage hack will be used, need helper script
     _map_CAMUA: { save: 0, title: 'Open in Camera Ukraine', name: '[CamUA]', template: 'http://checker.waze.com.ua/camera/?lat={{lat}}&lon={{lon}}&zoomLevel={{zoom}}' },
     _map_ARCGIS: { save: 1, title: 'Open in ArcGIS Map Viewer', name: '[ArcGIS]', template: 'https://www.arcgis.com/apps/mapviewer/index.html?basemapUrl=https%3A%2F%2Fservices.arcgisonline.com%2FArcGIS%2Frest%2Fservices%2FWorld_Imagery%2FMapServer&center={{lon}},{{lat}},4326&level={{zoom}}' }, // &marker={{lon}},{{lat}},4326,Title,URL,Desc
     // Third-party — default OFF
