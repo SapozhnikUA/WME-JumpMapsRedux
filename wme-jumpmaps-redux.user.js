@@ -2,7 +2,7 @@
 // @name         WME JumpMapsRedux
 // @description  Швидкі переходи з WME на інші картографічні ресурси (Bookmarks/Favorites) та навпаки — в окремому вікні. Підтримує OSM, Google, Yandex, 2GIS, Bing, Here, Apple Maps, Mapillary, Wikimapia, Visicom, satellites.pro та інші. Зберігає позицію плаваючої панелі. Не використовує та не копіює сторонні дані, не порушує інтелектуальної власності. Переписано під офіційний WME SDK v2, без залежності від WazeWrap.
 // @license      MIT
-// @version      6.1.5
+// @version      6.1.6
 // @author       skirda, alexletov, Claude (Anthropic), Kuzia
 // @include      https://*.waze.com/*editor*
 // @include      https://n.maps.yandex.ru/*
@@ -53,8 +53,8 @@
 // Constants
 // ═══════════════════════════════════════════════════════════════
 const SCRIPT_ID = 'wme-jumpmaps';
-const SCRIPT_NAME = 'WME JumpMapsRedux';
-const SCRIPT_VERSION = '6.1.3';
+const SCRIPT_NAME = GM_info.script.name;
+const SCRIPT_VERSION = GM_info.script.version;
 const FLOAT_ID = 'wmejm-floatbar';
 
 const DEFAULT_LEFT = '400px';
@@ -107,6 +107,7 @@ const DEFAULT_MAPS = {
     _map_SPRO: { save: 1, title: 'Open in satellites.pro', name: '[SPRO]', template: 'https://satellites.pro/#{{lat}},{{lon}},{{zoom}}' },
     _map_KADUA: { save: 0, title: 'Open in Kadastr UA', name: '[KADUA]', template: 'https://map.land.gov.ua/?cc={{lon}},{{lat}}&z={{zoom}}&l=kadastr' },
     _map_CAMUA: { save: 0, title: 'Open in Camera Ukraine', name: '[CamUA]', template: 'http://checker.waze.com.ua/camera/?lat={{lat}}&lon={{lon}}&zoomLevel={{zoom}}' },
+    _map_ARCGIS: { save: 1, title: 'Open in ArcGIS Map Viewer', name: '[ArcGIS]', template: 'https://www.arcgis.com/apps/mapviewer/index.html?center={{lon}},{{lat}},4326&level={{zoom}}' }, // &marker={{lon}},{{lat}},4326,Title,URL,Desc
     // Third-party — default OFF
     _map_Google: { save: 0, title: 'Open in Google Map', name: '[G]', template: 'http://www.google.com/maps/?ll={{lat}}%2C{{lon}}&z={{zoom}}&t=m' },
     _map_YM: { save: 0, title: 'Open in Yandex Map', name: '[YM]', template: 'http://maps.yandex.ru/?ll={{lon}}%2C{{lat}}&z={{zoom}}&l=pmap%2Cstv' },
@@ -254,7 +255,7 @@ function getLLZ() {
                 zoom = parseInt(qs(href, 'z'));
             }
 
-            // Додатковий захист для Waze: якщо zoom виявився неадекватним (більше 22), 
+            // Додатковий захист для Waze: якщо zoom виявився неадекватним (більше 22),
             // обмежуємо його максимальним робочим рівнем Waze Editor (зазвичай 22 або 20)
             if (zoom > 22) zoom = 22;
 
