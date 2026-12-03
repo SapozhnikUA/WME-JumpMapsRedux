@@ -2,7 +2,7 @@
 // @name         WME JumpMapsRedux
 // @description  Швидкі переходи з WME на інші картографічні ресурси (Bookmarks/Favorites) та навпаки — в окремому вікні. Підтримує OSM, Google, Yandex, 2GIS, Bing, Here, Apple Maps, Mapillary, Wikimapia, Visicom, satellites.pro та інші. Зберігає позицію плаваючої панелі. Не використовує та не копіює сторонні дані, не порушує інтелектуальної власності. Переписано під офіційний WME SDK v2, без залежності від WazeWrap.
 // @license      MIT
-// @version      6.1.9
+// @version      6.1.10
 // @author       skirda, alexletov, Claude (Anthropic), Kuzia
 // @include      https://*.waze.com/*editor*
 // @include      https://n.maps.yandex.ru/*
@@ -40,6 +40,7 @@
 // @downloadURL  https://raw.githubusercontent.com/SapozhnikUA/WME-JumpMapsRedux/main/wme-jumpmaps-redux.user.js
 // @require      https://raw.githubusercontent.com/SapozhnikUA/WME-JumpMapsRedux/main/kadastrova-karta-helper.user.js
 // @grant        none
+// @noframes
 // ==/UserScript==
 
 // Based on "WME JumpMaps (Fork by alexletov)"
@@ -882,6 +883,11 @@ function checkVersionChange() {
 // WME initialisation
 // ═══════════════════════════════════════════════════════════════
 function initWME() {
+    // Скрипт може запускатись у вкладених фреймах (iframe) сторінки WME —
+    // там WME SDK відсутній, тому тихо виходимо, а не сіємо попередження в консолі.
+    // Основна ініціалізація відбувається лише у верхньому вікні.
+    if (window.top !== window.self) return;
+
     if (typeof getWmeSdk === 'undefined') {
         console.warn('[WME-JM] getWmeSdk not found');
         return;
